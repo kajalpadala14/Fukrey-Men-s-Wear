@@ -16,8 +16,8 @@
   --color-brand-red: var(--brand-red);
   --color-brand-grey: var(--brand-grey);
   --color-brand-text: var(--brand-text);
-  --font-sans: var(--font-sans), system-ui, -apple-system, sans-serif;
-  --font-display: var(--font-display), system-ui, sans-serif;
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
 }
 
 html.lenis,
@@ -40,17 +40,8 @@ html.lenis body {
 body {
   background: var(--background);
   color: var(--brand-text);
-  font-family: var(--font-sans), system-ui, -apple-system, sans-serif;
+  font-family: var(--font-geist-sans), system-ui, -apple-system, sans-serif;
   overflow-x: hidden;
-}
-
-.font-display {
-  font-family: var(--font-display), var(--font-sans), sans-serif;
-}
-
-.bg-editorial-grain {
-  background-image: radial-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 0);
-  background-size: 24px 24px;
 }
 
 @keyframes shiny-sweep {

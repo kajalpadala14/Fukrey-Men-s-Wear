@@ -25,14 +25,12 @@ export function ProductCard({ product }: { product: Product }) {
           <img
             src={primaryImg}
             alt={product.name}
-            loading="lazy"
             className="h-full w-full object-cover transition-all duration-500 group-hover:scale-105 group-hover:opacity-0"
           />
           {secondaryImg && (
             <img
               src={secondaryImg}
               alt={`${product.name} alternate view`}
-              loading="lazy"
               className="absolute inset-0 h-full w-full object-cover opacity-0 transition-all duration-500 group-hover:scale-105 group-hover:opacity-100"
             />
           )}
