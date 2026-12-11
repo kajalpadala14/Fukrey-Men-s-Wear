@@ -3,6 +3,7 @@
 import React from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { motion } from "motion/react";
 import { Grid2X2, Heart, Home, ShoppingBag, User } from "lucide-react";
 import { useStore } from "@/hooks/useStore";
 
@@ -18,22 +19,36 @@ export function MobileBottomNav() {
       <div className="grid grid-cols-5 py-1.5">
         <Link
           href="/"
-          className={`flex flex-col items-center justify-center gap-0.5 py-1 text-[10px] font-semibold ${
+          className={`relative flex flex-col items-center justify-center gap-0.5 py-1 text-[10px] font-semibold ${
             pathname === "/" ? "text-[#be3144]" : "text-neutral-600"
           }`}
         >
+          {pathname === "/" && (
+            <motion.span
+              layoutId="mobile-nav-pill"
+              transition={{ type: "spring", stiffness: 420, damping: 32 }}
+              className="absolute -top-1.5 h-0.5 w-8 rounded-full bg-[#be3144]"
+            />
+          )}
           <Home className="h-5 w-5" />
           <span>Home</span>
         </Link>
 
         <Link
           href="/products"
-          className={`flex flex-col items-center justify-center gap-0.5 py-1 text-[10px] font-semibold ${
+          className={`relative flex flex-col items-center justify-center gap-0.5 py-1 text-[10px] font-semibold ${
             pathname.startsWith("/products")
               ? "text-[#be3144]"
               : "text-neutral-600"
           }`}
         >
+          {pathname.startsWith("/products") && (
+            <motion.span
+              layoutId="mobile-nav-pill"
+              transition={{ type: "spring", stiffness: 420, damping: 32 }}
+              className="absolute -top-1.5 h-0.5 w-8 rounded-full bg-[#be3144]"
+            />
+          )}
           <Grid2X2 className="h-5 w-5" />
           <span>Shop</span>
         </Link>

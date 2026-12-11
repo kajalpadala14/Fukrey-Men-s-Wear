@@ -2,6 +2,7 @@
 
 import React from "react";
 import Link from "next/link";
+import { motion } from "motion/react";
 import { Heart, Plus, ShoppingBag, Star } from "lucide-react";
 import type { Product } from "@/types";
 import { useStore } from "@/hooks/useStore";
@@ -50,18 +51,20 @@ export function ProductCard({ product }: { product: Product }) {
         </div>
 
         {/* Wishlist Button */}
-        <button
+        <motion.button
           type="button"
+          whileTap={{ scale: 0.85 }}
+          whileHover={{ scale: 1.08 }}
           aria-label={wishlisted ? "Remove from wishlist" : "Add to wishlist"}
           onClick={() => toggleWishlist(product)}
-          className="absolute right-2.5 top-2.5 flex h-8 w-8 items-center justify-center rounded-full bg-white/90 text-[#111111] shadow-sm backdrop-blur-sm transition-transform hover:scale-110"
+          className="absolute right-2.5 top-2.5 flex h-8 w-8 items-center justify-center rounded-full bg-white/90 text-[#111111] shadow-sm backdrop-blur-sm"
         >
           <Heart
             className={`h-4 w-4 ${
               wishlisted ? "fill-[#be3144] text-[#be3144]" : "text-[#111111]"
             }`}
           />
-        </button>
+        </motion.button>
 
         {/* Quick Add Bar */}
         {firstVariant && (
@@ -106,16 +109,18 @@ export function ProductCard({ product }: { product: Product }) {
             </div>
 
             {firstVariant && (
-              <button
+              <motion.button
                 type="button"
+                whileTap={{ scale: 0.86 }}
+                whileHover={{ scale: 1.08 }}
                 aria-label={`Add ${product.name} to bag`}
                 title={`Add to bag (${firstVariant.size})`}
                 disabled={firstVariant.stock_quantity <= 0}
                 onClick={() => addToCart(product, firstVariant, 1)}
-                className="flex h-7 w-7 sm:h-8 sm:w-8 shrink-0 items-center justify-center rounded-full border border-neutral-200 bg-white text-[#111111] transition-all hover:border-[#be3144] hover:bg-[#be3144] hover:text-white active:scale-95 disabled:cursor-not-allowed disabled:opacity-40"
+                className="flex h-7 w-7 sm:h-8 sm:w-8 shrink-0 items-center justify-center rounded-full border border-neutral-200 bg-white text-[#111111] transition-colors hover:border-[#be3144] hover:bg-[#be3144] hover:text-white disabled:cursor-not-allowed disabled:opacity-40"
               >
                 <Plus className="h-3.5 w-3.5 sm:h-4 sm:w-4 stroke-[2.25]" />
-              </button>
+              </motion.button>
             )}
           </div>
           <p className="mt-1 text-[10px] sm:text-[11px] text-neutral-500 line-clamp-1">

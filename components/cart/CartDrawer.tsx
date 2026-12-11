@@ -2,6 +2,7 @@
 
 import React from "react";
 import Link from "next/link";
+import { AnimatePresence, motion } from "motion/react";
 import { Minus, Plus, ShoppingBag, Trash2, X } from "lucide-react";
 import { useStore } from "@/hooks/useStore";
 import { formatINR } from "@/lib/utils";
@@ -16,23 +17,31 @@ export function CartDrawer() {
     subtotal,
   } = useStore();
 
-  if (!isCartOpen) return null;
-
   const freeShippingThreshold = 999;
   const remainingForFree = Math.max(0, freeShippingThreshold - subtotal);
   const progress = Math.min(100, (subtotal / freeShippingThreshold) * 100);
 
   return (
-    <div className="fixed inset-0 z-[70] flex justify-end">
-      <div
-        className="fixed inset-0 bg-black/50 backdrop-blur-[2px]"
-        onClick={() => setIsCartOpen(false)}
-      />
+    <AnimatePresence>
+      {isCartOpen && (
+        <div className="fixed inset-0 z-[70] flex justify-end">
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.22 }}
+            className="fixed inset-0 bg-black/50 backdrop-blur-[2px]"
+            onClick={() => setIsCartOpen(false)}
+          />
 
-      <aside
-        data-lenis-prevent
-        className="relative z-10 flex h-full w-full max-w-md flex-col bg-white shadow-2xl"
-      >
+          <motion.aside
+            data-lenis-prevent
+            initial={{ x: "100%" }}
+            animate={{ x: 0 }}
+            exit={{ x: "100%" }}
+            transition={{ type: "spring", stiffness: 360, damping: 36 }}
+            className="relative z-10 flex h-full w-full max-w-md flex-col bg-white shadow-2xl"
+          >
         <div className="flex items-center justify-between border-b border-neutral-200 px-5 py-4">
           <div className="flex items-center gap-2">
             <ShoppingBag className="h-5 w-5 text-[#be3144]" />
@@ -191,7 +200,9 @@ export function CartDrawer() {
             </div>
           </div>
         )}
-      </aside>
-    </div>
+          </motion.aside>
+        </div>
+      )}
+    </AnimatePresence>
   );
 }
