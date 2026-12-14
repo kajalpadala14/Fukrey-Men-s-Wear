@@ -44,9 +44,9 @@ export function ProductCard({ product }: { product: Product }) {
         )}
 
         {/* Rating Pill */}
-        <div className="absolute bottom-3 left-3 flex items-center gap-1 rounded bg-white/90 px-2 py-0.5 text-[11px] font-semibold text-[#171717] backdrop-blur-sm">
+        <div className="absolute bottom-2.5 left-2.5 flex items-center gap-1 rounded bg-white/90 px-1.5 py-0.5 text-[10px] sm:px-2 sm:text-[11px] font-semibold text-[#171717] backdrop-blur-sm">
           <span>{product.rating.toFixed(1)}</span>
-          <Star className="h-3 w-3 fill-amber-400 text-amber-400" />
+          <Star className="h-2.5 w-2.5 sm:h-3 sm:w-3 fill-amber-400 text-amber-400" />
           <span className="font-normal text-neutral-500">
             ({product.review_count})
           </span>
@@ -87,31 +87,26 @@ export function ProductCard({ product }: { product: Product }) {
       {/* Product Info */}
       <div className="flex flex-1 flex-col justify-between p-3 sm:p-4">
         <div>
-          <p className="text-[10px] sm:text-[11px] font-bold tracking-[0.12em] text-neutral-500 uppercase">
+          <p className="truncate text-[10px] sm:text-[11px] font-bold tracking-[0.12em] text-neutral-500 uppercase">
             {product.brand}
           </p>
           <Link
             href={`/products/${product.slug}`}
-            className="mt-1 block text-xs sm:text-sm font-semibold text-[#171717] transition-colors hover:text-[#C52E3D] line-clamp-1"
+            className="mt-1 block min-h-[2.25rem] sm:min-h-[2.5rem] text-xs sm:text-sm font-semibold leading-snug text-[#171717] transition-colors hover:text-[#C52E3D] line-clamp-2"
           >
             {product.name}
           </Link>
         </div>
 
-        <div className="mt-2.5">
+        <div className="mt-2">
           <div className="flex items-center justify-between gap-2">
-            <div className="flex flex-wrap items-baseline gap-1.5 sm:gap-2">
+            <div className="flex items-baseline gap-1.5 whitespace-nowrap">
               <span className="text-sm sm:text-base font-bold text-[#171717]">
                 {formatINR(product.selling_price)}
               </span>
               {product.mrp > product.selling_price && (
                 <span className="text-[11px] sm:text-xs text-neutral-400 line-through">
                   {formatINR(product.mrp)}
-                </span>
-              )}
-              {discount > 0 && (
-                <span className="text-[10px] font-bold text-[#C52E3D] sm:hidden">
-                  ({discount}% OFF)
                 </span>
               )}
             </div>
@@ -131,10 +126,9 @@ export function ProductCard({ product }: { product: Product }) {
               </motion.button>
             )}
           </div>
-          <p className="mt-1.5 text-[11px] text-neutral-500 line-clamp-1">
-            Sizes:{" "}
+          <p className="mt-1.5 truncate text-[10px] sm:text-[11px] text-neutral-500">
             {Array.from(new Set(availableVariants.map((v) => v.size))).join(
-              ", "
+              " • "
             ) || "Out of stock"}
           </p>
         </div>

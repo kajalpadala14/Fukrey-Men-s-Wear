@@ -1,7 +1,22 @@
+"use client";
+
 import Link from "next/link";
-import { MapPin, Phone, Mail, ShieldCheck, Truck, RotateCcw } from "lucide-react";
+import {
+  Clock,
+  ExternalLink,
+  MapPin,
+  MessageCircle,
+  Phone,
+  RotateCcw,
+  ShieldCheck,
+  Star,
+  Truck,
+} from "lucide-react";
+import { useStore } from "@/hooks/useStore";
 
 export function Footer() {
+  const { storeSettings } = useStore();
+
   return (
     <footer className="mt-auto bg-[#171717] text-neutral-300">
       {/* Trust Strip */}
@@ -45,77 +60,194 @@ export function Footer() {
 
       {/* Main Footer */}
       <div className="mx-auto grid max-w-[1400px] grid-cols-1 gap-10 px-4 py-14 sm:grid-cols-2 lg:grid-cols-4 sm:px-6 lg:px-10">
+        {/* Brand & Contact Information */}
         <div>
-          <div className="mb-4">
+          <div className="mb-3">
             <span className="font-display text-lg font-extrabold tracking-[0.2em] text-white">
               FUKREY <span className="text-[#C52E3D]">MEN&apos;S WEAR</span>
             </span>
+            <p className="mt-1 text-xs font-semibold text-white">
+              {storeSettings.tagline}
+            </p>
           </div>
           <p className="text-xs leading-relaxed text-neutral-400">
-            Bijapur&apos;s destination for contemporary men&apos;s clothing, tailored
-            formals, streetwear, and handcrafted footwear.
+            {storeSettings.description}
           </p>
-          <div className="mt-5 space-y-2.5 text-xs text-neutral-400">
-            <p className="flex items-center gap-2">
-              <MapPin className="h-4 w-4 text-[#C52E3D] shrink-0" />
-              Main Road, Bijapur, Chhattisgarh 494444
+
+          <div className="mt-5 space-y-2.5 text-xs">
+            <p className="text-[10px] font-bold tracking-widest text-neutral-500 uppercase">
+              Contact Information
             </p>
-            <p className="flex items-center gap-2">
+            <a
+              href={storeSettings.mapsUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex items-start gap-2 text-neutral-300 transition-colors hover:text-white"
+            >
+              <MapPin className="mt-0.5 h-4 w-4 text-[#C52E3D] shrink-0" />
+              <span>{storeSettings.address}</span>
+            </a>
+            <a
+              href={storeSettings.phoneHref}
+              className="flex items-center gap-2 text-neutral-300 transition-colors hover:text-white"
+            >
               <Phone className="h-4 w-4 text-[#C52E3D] shrink-0" />
-              +91 98261 00000
-            </p>
-            <p className="flex items-center gap-2">
-              <Mail className="h-4 w-4 text-[#C52E3D] shrink-0" />
-              support@fukreymenswear.in
-            </p>
+              <span>{storeSettings.phone}</span>
+            </a>
+            <div className="flex items-start gap-2 text-neutral-300">
+              <Clock className="mt-0.5 h-4 w-4 text-[#C52E3D] shrink-0" />
+              <div>
+                <p>{storeSettings.timings}</p>
+                <p className="text-[10px] text-neutral-500">
+                  {storeSettings.timingsNote}
+                </p>
+              </div>
+            </div>
           </div>
         </div>
 
+        {/* Shop Categories */}
         <div>
           <h3 className="mb-4 text-xs font-bold tracking-widest text-white uppercase">
             Shop Categories
           </h3>
           <ul className="space-y-2.5 text-xs">
-            <li><Link href="/products?category=shirts" className="hover:text-white transition-colors">Shirts</Link></li>
-            <li><Link href="/products?category=t-shirts" className="hover:text-white transition-colors">T-Shirts</Link></li>
-            <li><Link href="/products?category=jeans" className="hover:text-white transition-colors">Jeans &amp; Denim</Link></li>
-            <li><Link href="/products?category=trousers" className="hover:text-white transition-colors">Trousers</Link></li>
-            <li><Link href="/products?category=formal-wear" className="hover:text-white transition-colors">Formal Wear</Link></li>
-            <li><Link href="/products?category=shoes" className="hover:text-white transition-colors">Shoes &amp; Sneakers</Link></li>
+            <li>
+              <Link href="/products?category=shirts" className="hover:text-white transition-colors">
+                Men&apos;s Shirts
+              </Link>
+            </li>
+            <li>
+              <Link href="/products?category=t-shirts" className="hover:text-white transition-colors">
+                T-Shirts
+              </Link>
+            </li>
+            <li>
+              <Link href="/products?category=jeans" className="hover:text-white transition-colors">
+                Jeans &amp; Pants
+              </Link>
+            </li>
+            <li>
+              <Link href="/products?category=casual-wear" className="hover:text-white transition-colors">
+                Casual Wear
+              </Link>
+            </li>
+            <li>
+              <Link href="/products?category=shoes" className="hover:text-white transition-colors">
+                Shoes &amp; Sandals
+              </Link>
+            </li>
+            <li>
+              <Link href="/products?category=formal-wear" className="hover:text-white transition-colors">
+                Formal Wear
+              </Link>
+            </li>
           </ul>
         </div>
 
+        {/* Customer Care */}
         <div>
           <h3 className="mb-4 text-xs font-bold tracking-widest text-white uppercase">
             Customer Care
           </h3>
           <ul className="space-y-2.5 text-xs">
-            <li><Link href="/account" className="hover:text-white transition-colors">My Account</Link></li>
-            <li><Link href="/account?tab=orders" className="hover:text-white transition-colors">Track Order</Link></li>
-            <li><Link href="/account?tab=wishlist" className="hover:text-white transition-colors">Wishlist</Link></li>
-            <li><Link href="/cart" className="hover:text-white transition-colors">Shopping Bag</Link></li>
-            <li><Link href="/account?tab=returns" className="hover:text-white transition-colors">Returns &amp; Exchanges</Link></li>
+            <li>
+              <Link href="/account" className="hover:text-white transition-colors">
+                My Account
+              </Link>
+            </li>
+            <li>
+              <Link href="/account?tab=orders" className="hover:text-white transition-colors">
+                Track Order
+              </Link>
+            </li>
+            <li>
+              <Link href="/account?tab=wishlist" className="hover:text-white transition-colors">
+                Wishlist
+              </Link>
+            </li>
+            <li>
+              <Link href="/cart" className="hover:text-white transition-colors">
+                Shopping Bag
+              </Link>
+            </li>
+            <li>
+              <Link href="/account?tab=returns" className="hover:text-white transition-colors">
+                Returns &amp; Exchanges
+              </Link>
+            </li>
           </ul>
         </div>
 
-        <div>
-          <h3 className="mb-4 text-xs font-bold tracking-widest text-white uppercase">
-            Store Info
+        {/* Follow Us & Store Location Card */}
+        <div className="space-y-4">
+          <h3 className="text-xs font-bold tracking-widest text-white uppercase">
+            Follow Us &amp; Visit Store
           </h3>
-          <ul className="space-y-2.5 text-xs">
-            <li><Link href="/products?minDiscount=30" className="hover:text-white transition-colors">Special Offers</Link></li>
-            <li><Link href="/products?sort=newest" className="hover:text-white transition-colors">New Arrivals</Link></li>
-            <li><Link href="/admin/dashboard" className="hover:text-white transition-colors">Store Admin</Link></li>
-          </ul>
-          <div className="mt-6 rounded-lg border border-neutral-800 bg-neutral-900/60 p-3.5">
-            <p className="text-[11px] font-semibold text-white">Store Timings (Bijapur)</p>
-            <p className="mt-1 text-[11px] text-neutral-400">Mon – Sun: 10:00 AM – 9:30 PM</p>
+
+          <div className="flex flex-wrap gap-2">
+            {storeSettings.whatsappUrl && (
+              <a
+                href={storeSettings.whatsappUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 rounded-lg border border-neutral-700 bg-neutral-900 px-3 py-2 text-xs font-semibold text-white transition-colors hover:border-[#25D366] hover:text-[#25D366]"
+              >
+                <MessageCircle className="h-3.5 w-3.5" />
+                <span>WhatsApp</span>
+              </a>
+            )}
+            {storeSettings.instagramUrl && (
+              <a
+                href={storeSettings.instagramUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 rounded-lg border border-neutral-700 bg-neutral-900 px-3 py-2 text-xs font-semibold text-white transition-colors hover:border-[#C52E3D]"
+              >
+                <span>Instagram</span>
+                <ExternalLink className="h-3 w-3" />
+              </a>
+            )}
+            {storeSettings.facebookUrl && (
+              <a
+                href={storeSettings.facebookUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 rounded-lg border border-neutral-700 bg-neutral-900 px-3 py-2 text-xs font-semibold text-white transition-colors hover:border-[#C52E3D]"
+              >
+                <span>Facebook</span>
+                <ExternalLink className="h-3 w-3" />
+              </a>
+            )}
           </div>
+
+          <a
+            href={storeSettings.mapsUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="block rounded-xl border border-neutral-800 bg-neutral-900/70 p-4 transition-colors hover:border-neutral-600"
+          >
+            <div className="flex items-center justify-between">
+              <span className="text-xs font-bold text-white">
+                Bijapur Store Listing
+              </span>
+              <span className="inline-flex items-center gap-1 rounded bg-white/10 px-2 py-0.5 text-[11px] font-bold text-amber-400">
+                {storeSettings.rating}
+                <Star className="h-3 w-3 fill-amber-400" />
+                <span className="text-neutral-300">
+                  ({storeSettings.reviewCount})
+                </span>
+              </span>
+            </div>
+            <p className="mt-1.5 text-[11px] text-neutral-400">
+              Open directions in Google Maps →
+            </p>
+          </a>
         </div>
       </div>
 
       <div className="border-t border-neutral-800 px-4 py-5 text-center text-[11px] text-neutral-500">
-        © {new Date().getFullYear()} Fukrey Men&apos;s Wear, Bijapur (C.G.). All rights reserved.
+        © 2026 Fukrey Men&apos;s Wear. All Rights Reserved.
       </div>
     </footer>
   );

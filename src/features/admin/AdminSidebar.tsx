@@ -8,6 +8,7 @@ import {
   FolderTree,
   LayoutDashboard,
   Package,
+  Settings,
   ShoppingCart,
   Store,
   Tag,
@@ -23,6 +24,7 @@ const ADMIN_NAV = [
   { label: "Customers", href: "/admin/customers", icon: Users },
   { label: "Coupons", href: "/admin/coupons", icon: Tag },
   { label: "Reports", href: "/admin/reports", icon: BarChart3 },
+  { label: "Settings", href: "/admin/settings", icon: Settings },
 ];
 
 export function AdminSidebar() {

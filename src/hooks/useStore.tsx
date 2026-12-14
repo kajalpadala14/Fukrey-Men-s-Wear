@@ -11,6 +11,7 @@ import React, {
 import type { Address, CartItem, Order, Product, ProductVariant } from "@/types";
 import { MOCK_ORDERS } from "@/lib/data/mock-store";
 import { STORAGE_KEYS } from "@/constants/order";
+import { DEFAULT_STORE_SETTINGS, type StoreSettings } from "@/config/site";
 
 interface ToastMessage {
   id: string;
@@ -35,6 +36,8 @@ interface StoreContextValue {
   setAppliedCoupon: (coupon: { code: string; discount: number } | null) => void;
   addOrder: (order: Order) => void;
   addAddress: (address: Omit<Address, "id">) => void;
+  storeSettings: StoreSettings;
+  updateStoreSettings: (next: Partial<StoreSettings>) => void;
   showToast: (text: string, type?: "success" | "error" | "info") => void;
   cartCount: number;
   subtotal: number;
@@ -61,6 +64,9 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
   const [wishlist, setWishlist] = useState<Product[]>([]);
   const [orders, setOrders] = useState<Order[]>(MOCK_ORDERS);
   const [addresses, setAddresses] = useState<Address[]>(DEFAULT_ADDRESSES);
+  const [storeSettings, setStoreSettings] = useState<StoreSettings>(
+    DEFAULT_STORE_SETTINGS
+  );
   const [appliedCoupon, setAppliedCoupon] = useState<{
     code: string;
     discount: number;
@@ -79,11 +85,18 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
         const savedWishlist = localStorage.getItem(STORAGE_KEYS.wishlist);
         const savedOrders = localStorage.getItem(STORAGE_KEYS.orders);
         const savedAddresses = localStorage.getItem(STORAGE_KEYS.addresses);
+        const savedSettings = localStorage.getItem("fukrey_store_settings");
 
         if (savedCart) setCart(JSON.parse(savedCart) as CartItem[]);
         if (savedWishlist) setWishlist(JSON.parse(savedWishlist) as Product[]);
         if (savedOrders) setOrders(JSON.parse(savedOrders) as Order[]);
         if (savedAddresses) setAddresses(JSON.parse(savedAddresses) as Address[]);
+        if (savedSettings) {
+          setStoreSettings({
+            ...DEFAULT_STORE_SETTINGS,
+            ...(JSON.parse(savedSettings) as Partial<StoreSettings>),
+          });
+        }
       } catch {
         // ignore storage errors
       }
@@ -219,6 +232,22 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
     showToast("Delivery address saved");
   };
 
+  const updateStoreSettings = useCallback(
+    (next: Partial<StoreSettings>) => {
+      setStoreSettings((prev) => {
+        const updated = { ...prev, ...next };
+        try {
+          localStorage.setItem("fukrey_store_settings", JSON.stringify(updated));
+        } catch {
+          // ignore storage errors
+        }
+        return updated;
+      });
+      showToast("Store settings saved");
+    },
+    [showToast]
+  );
+
   const cartCount = useMemo(
     () => cart.reduce((sum, item) => sum + item.quantity, 0),
     [cart]
@@ -250,6 +279,8 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
       setAppliedCoupon,
       addOrder,
       addAddress,
+      storeSettings,
+      updateStoreSettings,
       showToast,
       cartCount,
       subtotal,
@@ -260,6 +291,8 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
       wishlist,
       orders,
       addresses,
+      storeSettings,
+      updateStoreSettings,
       appliedCoupon,
       isCartOpen,
       cartCount,

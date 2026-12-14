@@ -56,7 +56,8 @@ export function Navbar() {
   };
 
   return (
-    <header className="sticky top-0 z-50 w-full border-b border-neutral-200/80 bg-white/95 backdrop-blur-md">
+    <>
+      <header className="sticky top-0 z-50 w-full border-b border-neutral-200/80 bg-white/95 backdrop-blur-md">
       {/* 1. Slim Announcement Bar */}
       <div className="bg-[#171717] px-4 py-1.5 text-center text-[11px] font-medium tracking-[0.14em] text-neutral-200 uppercase">
         <span>FREE SHIPPING ABOVE ₹999</span>
@@ -215,17 +216,18 @@ export function Navbar() {
           ))}
         </div>
       </div>
+    </header>
 
-      {/* Mobile Drawer */}
+      {/* Mobile Drawer (rendered outside sticky backdrop-blur header so fixed inset-0 covers full viewport) */}
       {mobileMenuOpen && (
-        <div className="fixed inset-0 z-50 flex xl:hidden">
+        <div className="fixed inset-0 z-[70] flex xl:hidden">
           <div
-            className="fixed inset-0 bg-black/50"
+            className="fixed inset-0 bg-black/50 backdrop-blur-[2px]"
             onClick={() => setMobileMenuOpen(false)}
           />
           <div
             data-lenis-prevent
-            className="relative z-10 flex h-full w-72 flex-col bg-white p-6 shadow-2xl overflow-y-auto"
+            className="relative z-10 flex h-[100dvh] w-72 flex-col bg-white p-6 shadow-2xl overflow-y-auto"
           >
             <div className="mb-6 flex items-center justify-between border-b border-neutral-100 pb-4">
               <span className="font-display text-base font-extrabold tracking-[0.18em] text-[#171717]">
@@ -270,6 +272,6 @@ export function Navbar() {
           </div>
         </div>
       )}
-    </header>
+    </>
   );
 }
