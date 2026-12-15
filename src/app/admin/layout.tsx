@@ -1,10 +1,18 @@
+import { isAdminAuthenticated, getAdminCredentials } from "@/lib/admin-auth";
+import { AdminLoginForm } from "@/features/admin/AdminLoginForm";
 import { AdminSidebar } from "@/features/admin/AdminSidebar";
 
-export default function AdminLayout({
+export default async function AdminLayout({
   children,
 }: {
   children: React.ReactNode;
 }) {
+  const authenticated = await isAdminAuthenticated();
+  if (!authenticated) {
+    const { isDefaultDemo } = getAdminCredentials();
+    return <AdminLoginForm showDemoHint={isDefaultDemo} />;
+  }
+
   return (
     <div className="flex min-h-screen flex-col bg-[#F7F7F7] lg:flex-row">
       <AdminSidebar />

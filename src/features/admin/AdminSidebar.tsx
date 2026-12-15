@@ -1,12 +1,13 @@
 "use client";
 
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import {
   BarChart3,
   Boxes,
   FolderTree,
   LayoutDashboard,
+  LogOut,
   Package,
   Settings,
   ShoppingCart,
@@ -29,6 +30,12 @@ const ADMIN_NAV = [
 
 export function AdminSidebar() {
   const pathname = usePathname();
+  const router = useRouter();
+
+  const handleSignOut = async () => {
+    await fetch("/api/admin/auth", { method: "DELETE" });
+    router.refresh();
+  };
 
   return (
     <aside className="flex w-full flex-col bg-[#111111] text-neutral-300 lg:w-64 lg:min-h-screen shrink-0">
@@ -50,7 +57,7 @@ export function AdminSidebar() {
         </Link>
       </div>
 
-      <nav className="flex flex-row gap-1 overflow-x-auto p-3 lg:flex-col">
+      <nav className="flex flex-row gap-1 overflow-x-auto p-3 lg:flex-1 lg:flex-col">
         {ADMIN_NAV.map((item) => {
           const Icon = item.icon;
           const active = pathname === item.href;
@@ -70,6 +77,17 @@ export function AdminSidebar() {
           );
         })}
       </nav>
+
+      <div className="border-t border-neutral-800 p-3">
+        <button
+          type="button"
+          onClick={handleSignOut}
+          className="flex w-full items-center gap-3 rounded-lg px-3.5 py-2.5 text-xs font-semibold text-neutral-400 transition-colors hover:bg-neutral-800 hover:text-white"
+        >
+          <LogOut className="h-4 w-4 shrink-0 text-[#be3144]" />
+          Sign Out
+        </button>
+      </div>
     </aside>
   );
 }

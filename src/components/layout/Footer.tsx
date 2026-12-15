@@ -246,8 +246,16 @@ export function Footer() {
         </div>
       </div>
 
-      <div className="border-t border-neutral-800 px-4 py-5 text-center text-[11px] text-neutral-500">
-        © 2026 Fukrey Men&apos;s Wear. All Rights Reserved.
+      <div className="border-t border-neutral-800 px-4 py-5 text-[11px] text-neutral-500">
+        <div className="mx-auto flex max-w-[1400px] flex-col items-center justify-between gap-2 sm:flex-row sm:px-6 lg:px-10">
+          <span>© 2026 Fukrey Men&apos;s Wear. All Rights Reserved.</span>
+          <Link
+            href="/admin"
+            className="text-neutral-500 transition-colors hover:text-white"
+          >
+            Admin Panel
+          </Link>
+        </div>
       </div>
     </footer>
   );
